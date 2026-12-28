@@ -11,7 +11,7 @@ The official **[K Khay](https://kkhay.com)** payment gateway module for **WHMCS*
 
 ## 🌟 Key Features
 
-* **Multi-Chain Stablecoins & Crypto**: Accept **USDT**, **USDC**, **BTC**, **ETH**, **SOL**, **TON**, **BNB**, **TRX**, **DOGE**, **XRP**, and **LTC** across 190+ blockchains.
+* **Multi-Chain Support (Default Base / USDC)**: Accept ERC-20/BEP-20 tokens (**USDT**, **USDC**, etc.) and native coins across 185+ EVM blockchains. Non-EVM networks (**TRON**, **Solana**, **TON**, **Bitcoin**, **Dogecoin**, **Litecoin**, **XRP**, **Bitcoin Cash**) currently accept native coins only (**TRX**, **SOL**, **TON**, **BTC**, **DOGE**, **LTC**, **XRP**, **BCH**).
 * **Non-Custodial & Sovereign**: Receive funds directly into your own wallets — immune to payment processor freezes.
 * **Hosted Checkout Experience**: Mobile-responsive checkout with dynamic QR codes, live network switches, and real-time payment listeners.
 * **Instant Payment Notifications (IPN)**: Webhooks cryptographically signed with **HMAC-SHA256** automatically mark WHMCS invoices as Paid upon blockchain confirmation.
@@ -62,13 +62,13 @@ rm -rf /tmp/kkhay-whmcs
    * **Show on Order Form**: Check to enable for customers.
    * **Visible Name**: `K Khay (Crypto Payments)`
    * **Gateway API Key**: Enter your API Key from [K Khay Gateway Dashboard](https://kkhay.com) &rarr; **API Keys**.
-   * **Webhook / IPN Secret**: Enter your Webhook Secret from the K Khay Dashboard.
+   * **Webhook / IPN Secret (Required)**: Enter your Webhook Secret from the K Khay Dashboard. Both the Gateway API Key and Webhook / IPN Secret are required to enable checkout and accept webhooks (fail-closed, with live API cross-verification before marking invoices paid).
    * **API Base URL**: `https://api.kkhay.com` *(or your custom self-hosted gateway URL)*.
 5. Copy your **Webhook / IPN URL** shown on the configuration screen:
    ```text
    https://yourdomain.com/modules/gateways/callback/kkhay.php
    ```
-6. Paste this URL into your **K Khay Gateway Dashboard** under **Webhook Settings** and select events (`invoice.paid`, `invoice.completed`).
+6. Paste this URL into your **K Khay Gateway Dashboard** under **Webhook Settings** and select events (`payment.paid`, `payment.finished`, `payment.confirming`, `payment.failed`, `invoice.canceled`).
 7. Click **Save Changes**.
 
 ---

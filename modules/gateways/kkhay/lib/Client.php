@@ -76,7 +76,7 @@ class Client
         $headers = [
             'Accept: application/json',
             'x-api-key: ' . $this->apiKey,
-            'User-Agent: kkhay-whmcs/1.0.4 (PHP/' . PHP_VERSION . ')',
+            'User-Agent: kkhay-whmcs/1.0.5 (PHP/' . PHP_VERSION . ')',
         ];
 
         $ch = curl_init();
@@ -120,6 +120,9 @@ class Client
 
         if ($httpCode >= 400) {
             $errorMsg = is_array($decoded) ? ($decoded['message'] ?? $decoded['error'] ?? 'API error') : $response;
+            if ((int) $httpCode === 429 && is_array($decoded) && isset($decoded['retryAfter']) && is_numeric($decoded['retryAfter'])) {
+                $errorMsg .= ' (retry after ' . (int) $decoded['retryAfter'] . 's)';
+            }
             throw new \Exception('K Khay API error (' . $httpCode . '): ' . $errorMsg);
         }
 

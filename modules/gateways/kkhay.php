@@ -71,7 +71,7 @@ function kkhay_config(): array
             'Type' => 'password',
             'Size' => '50',
             'Default' => '',
-            'Description' => 'Used to verify HMAC-SHA256 signatures of payment notifications',
+            'Description' => 'Required to enable checkout and verify HMAC-SHA256 signatures of incoming payment notifications',
         ],
         'apiBaseUrl' => [
             'FriendlyName' => 'API Base URL',
@@ -105,14 +105,15 @@ function kkhay_link(array $params): string
     $callbackUrl = $systemUrl . '/modules/gateways/callback/kkhay.php';
 
     $apiKey = trim($params['apiKey'] ?? '');
+    $webhookSecret = trim($params['webhookSecret'] ?? '');
     $apiBaseUrl = trim($params['apiBaseUrl'] ?? 'https://api.kkhay.com');
     if (empty($apiBaseUrl)) {
         $apiBaseUrl = 'https://api.kkhay.com';
     }
 
-    if (empty($apiKey)) {
+    if (empty($apiKey) || empty($webhookSecret)) {
         return '<div class="alert alert-danger" style="margin:10px 0;border-radius:8px;">'
-             . '<strong>K Khay:</strong> Gateway is active but Gateway API Key is not configured. Please configure in WHMCS Admin Area.'
+             . '<strong>K Khay:</strong> Both Gateway API Key and Webhook / IPN Secret are required before checkout can be enabled. Please configure them in WHMCS Admin Area.'
              . '</div>';
     }
 
